@@ -1,0 +1,151 @@
+:root {
+    --accent: #2e7d32;
+    --bg: #f6fbf7;
+    --card: #ffffff;
+    --muted: #6b6b6b;
+    --radius: 12px;
+    --shadow: 0 6px 18px rgba(46, 125, 50, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(180deg, #f6fbf7, #eef7ee);
+    color: #08331a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 36px auto;
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+    color: var(--accent)
+}
+
+.hero p {
+    color: var(--muted);
+    margin-top: 8px
+}
+
+.grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+}
+
+@media(min-width:900px) {
+    .grid {
+        grid-template-columns: 1fr 420px;
+        align-items: start
+    }
+}
+
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #163e2a;
+}
+
+.form-card input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #e6efe6;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+button {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 6px 12px rgba(46, 125, 50, 0.15);
+}
+
+button:active {
+    transform: translateY(1px)
+}
+
+.success {
+    color: #0b6623;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.stats-card .counter {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 12px 0 20px;
+}
+
+.leaderboard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.leader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #f8fff9, #ffffff);
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.04);
+}
+
+.leader .name {
+    font-weight: 600
+}
+
+.leader .trees {
+    color: var(--accent);
+    font-weight: 700
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 22px;
+    font-size: 0.9rem;
+}
