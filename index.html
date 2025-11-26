@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tree Tracker – Grow a Greener Future</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Mystery Bottle Chat Styles */
+        
+        #mysteryBottle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.3s ease;
+        }
+        
+        #mysteryBottle:hover {
+            transform: scale(1.1);
+        }
+        
+        #mysteryBottle img {
+            width: 100%;
+            height: 100%;
+        }
+        
+        #chatWindow {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 300px;
+            height: 380px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+        }
+        
+        #chatWindow.open {
+            display: flex;
+        }
+        
+        #chatMessages {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+        }
+        
+        .msg {
+            margin-bottom: 10px;
+        }
+        
+        .msg strong {
+            color: #1a5d2c;
+        }
+        
+        #chatInput {
+            border: none;
+            border-top: 1px solid #ccc;
+            padding: 10px;
+            font-size: 0.9rem;
+            width: 100%;
+            outline: none;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <header class="hero">
+            <h1>Tree Tracker – Grow a Greener Future</h1>
+            <p>Log the trees you plant and help grow a greener world. Every tree counts — add yours below.</p>
+        </header>
+
+        <section class="grid">
+            <div class="card form-card">
+                <h2>Log Planted Trees</h2>
+                <form id="treeForm">
+                    <label>
+            Name
+            <input type="text" name="name" id="name" required />
+          </label>
+                    <label>
+            Number of trees planted
+            <input type="number" name="count" id="count" min="1" required />
+          </label>
+                    <label>
+            City (optional)
+            <input type="text" name="city" id="city" />
+          </label>
+
+                    <div class="actions">
+                        <button type="submit">Submit</button>
+                        <span id="success" class="success" aria-live="polite"></span>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card stats-card">
+                <h2>Total Trees Planted</h2>
+                <div class="counter" id="totalCounter">0</div>
+
+                <h3>Top Planters</h3>
+                <div id="leaderboard"></div>
+            </div>
+        </section>
+
+        <footer class="footer">© Tree Tracker Initiative 2025</footer>
+    </main>
+
+    <script src="script.js" defer></script>
+
+    <!-- 🌟 Hidden Bottle -->
+    <div id="mysteryBottle">
+        <img src="bottle.png" alt="Message Bottle">
+    </div>
+
+    <!-- 🌟 Chat Window -->
+    <div id="chatWindow">
+        <div id="chatMessages"></div>
+        <input id="chatInput" type="text" placeholder="Type your message…">
+    </div>
+
+    <!-- 🌟 AI Chat Logic -->
+    <script>
+        const bottle = document.getElementById("mysteryBottle");
+        const chatWindow = document.getElementById("chatWindow");
+        const messages = document.getElementById("chatMessages");
+        const input = document.getElementById("chatInput");
+
+        bottle.addEventListener("click", () => {
+            chatWindow.classList.toggle("open");
+            input.focus();
+        });
+
+        input.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") sendMessage();
+        });
+
+        function addMessage(sender, text) {
+            const div = document.createElement("div");
+            div.className = "msg";
+            div.innerHTML = < strong > $ {
+                sender
+            }: < /strong> ${text};
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage("You", text);
+            input.value = "";
+
+            const reply = await askGroqAI(text);
+            addMessage("Spirit", reply);
+            speak(reply);
+        }
+
+        /* 🌟 GROQ AI CALL – Website-Knowledgeable Bot */
+        async function askGroqAI(userInput) {
+            const systemPrompt = `
+You are the Spirit of the Bottle — a wise, mysterious guide hidden inside the Tree Tracker website.
+You only answer questions about Tree Tracker, logging trees, stats, leaderboard, nature, environment.
+If asked unrelated things, answer: "I only possess knowledge of the Tree Tracker and the forest that surrounds it."
+Keep answers short and mystical.
+      `;
+
+            try {
+                const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+
+                    },
+                    body: JSON.stringify({
+                        model: "llama-3.1-8b-instant",
+                        messages: [{
+                            role: "system",
+                            content: systemPrompt
+                        }, {
+                            role: "user",
+                            content: userInput
+                        }]
+                    })
+                });
+
+                const data = await res.json();
+                return data.choices ? .[0] ? .message ? .content || "The spirits are silent...";
+            } catch (err) {
+                console.error(err);
+                return "A strange silence… the winds cannot connect.";
+            }
+        }
+
+        /* 🌟 Text-To-Speech */
+        function speak(msg) {
+            const utter = new SpeechSynthesisUtterance(msg);
+            utter.rate = 1;
+            speechSynthesis.cancel();
+            speechSynthesis.speak(utter);
+        }
+    </script>
+
+</body>
+
+</html>
